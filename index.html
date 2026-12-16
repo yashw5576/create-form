@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background: #f4f6fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .sidebar {
+            background: #172554;
+            min-height: 100vh;
+            color: white;
+            padding: 25px 18px;
+        }
+        
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+        }
+        
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .sidebar a i {
+            margin-right: 10px;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .topbar {
+            background: white;
+            padding: 17px 22px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+        
+        .stat-card {
+            border: none;
+            border-radius: 14px;
+            padding: 22px;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+            height: 100%;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 22px;
+        }
+        
+        .form-card,
+        .table-card {
+            background: white;
+            border: none;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            padding: 12px 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        
+        .table thead th {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 15px;
+            white-space: nowrap;
+        }
+        
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        .section-heading {
+            font-weight: 700;
+            color: #172554;
+        }
+        
+        .student-avatar {
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        
+        @media(max-width: 767px) {
+            .sidebar {
+                min-height: auto;
+            }
+            .main-content {
+                padding: 15px;
+            }
+            .form-card,
+            .table-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-12 col-md-12 main-content">
+
+                <!-- Topbar -->
+                <div class="topbar d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="fw-bold mb-1">Student Dashboard</h5>
+                        <small class="text-secondary">Manage your students efficiently</small>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-bell fs-5 text-secondary"></i>
+
+                        <div class="text-end">
+                            <strong>Admin</strong>
+                            <div class="small text-secondary">Administrator</div>
+                        </div>
+
+                        <div class="student-avatar">A</div>
+                    </div>
+
+                </div>
+
+                <!-- Student Registration Form -->
+                <div class="form-card mb-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <div>
+                            <h5 class="section-heading mb-1">
+                                <i class="bi bi-person-plus text-primary"></i> Add New Student
+                            </h5>
+
+                            <small class="text-secondary">
+                                Enter student details below
+                            </small>
+                        </div>
+
+                        <span class="badge text-bg-primary">Registration Form</span>
+
+                    </div>
+
+                    <form>
+
+                        <div class="row g-3">
+
+                            <!-- Name -->
+                            <div class="col-md-4">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" placeholder="Enter full name">
+                            </div>
+
+                            <!-- Roll Number -->
+                            <div class="col-md-4">
+                                <label class="form-label">Roll Number *</label>
+                                <input type="text" class="form-control" id="rollno" placeholder="Enter roll number">
+                            </div>
+
+                            <!-- Mobile Number -->
+                            <div class="col-md-4">
+                                <label class="form-label">Mobile Number *</label>
+                                <input type="tel" class="form-control" id="mobile" placeholder="Enter mobile number">
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="col-12 mt-4">
+
+                                <button type="button" class="btn btn-primary" onclick="addStudent()">
+                                    <i class="bi bi-plus-circle"></i>
+                                    Add Student
+                                </button>
+
+                                <button type="reset" class="btn btn-outline-secondary ms-2">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                    Reset
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Student List -->
+                <div class="table-card">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                        <div>
+                            <h5 class="section-heading mb-1">
+                                <i class="bi bi-table text-primary"></i> Student Records
+                            </h5>
+
+                            <small class="text-secondary">
+                                View and manage registered students
+                            </small>
+                        </div>
+
+                        <input type="text" class="form-control" id="search" placeholder="Search students..." style="max-width: 250px;">
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Student Name</th>
+                                    <th>Mobile Number</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <!-- JavaScript will add rows here -->
+                            <tbody id="studentlist">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+
+                        <small class="text-secondary">
+                            Student records will appear here.
+                        </small>
+
+                        <small class="text-secondary">
+                            EduManage Student Portal
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <footer class="text-center text-secondary mt-4 small">
+                    © 2026 EduManage. All Rights Reserved.
+                </footer>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function addStudent() {
+            // Get input values
+            let studentName = document.getElementById("name").value;
+            let rollNo = document.getElementById("rollno").value;
+            let mobileNo = document.getElementById("mobile").value;
+
+            //display the values in the table
+            newRow.insertCell(0).textContent = studentName;
+            newRow.insertCell(1).textContent = rollNo;
+            newRow.insertCell(2).textContent = mobileNo;
+        }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
